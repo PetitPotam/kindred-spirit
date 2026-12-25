@@ -34,7 +34,7 @@ jobs:
         working-directory: web
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
       - run: node build.mjs # no dependencies to install
@@ -60,7 +60,7 @@ jobs:
           path: web/dist/
       # Accessibility below 95 fails the check; performance, best practices and SEO only warn. Reports are kept as
       # an artifact of the run, never uploaded to a public server.
-      - uses: treosh/lighthouse-ci-action@3e7e23fb74242897f95c0ba9cabad3d0227b9b18 # 12.6.2
+      - uses: treosh/lighthouse-ci-action@f7fbad214a576787230bb9581f4137bc3cbef008 # 13.9.0
         with:
           configPath: web/lighthouserc.json
           uploadArtifacts: true
@@ -78,7 +78,7 @@ jobs:
       checks: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
       - name: Is the deploy secret set?
@@ -90,7 +90,7 @@ jobs:
           else echo "::notice::No FIREBASE_SERVICE_ACCOUNT_KINDRED_SPIRIT_PIP secret: no preview deploy (see web/README.md)."; fi
       # firebase.json's predeploy builds and checks the site again before uploading it.
       - if: steps.secret.outputs.ok == 'true'
-        uses: FirebaseExtended/action-hosting-deploy@500ac625ca2dd40cbd15f7659af953801858032a # v0.11.0
+        uses: FirebaseExtended/action-hosting-deploy@29553fc0f0df023a63adbadd02d89f8e4011932a # v0.12.0
         with:
           repoToken: ${{ secrets.GITHUB_TOKEN }}
           firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_KINDRED_SPIRIT_PIP }}
@@ -110,7 +110,7 @@ jobs:
       url: https://kindred-spirit-pip.web.app
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
       - name: Is the deploy secret set?
@@ -121,7 +121,7 @@ jobs:
           if [ -n "$SERVICE_ACCOUNT" ]; then echo "ok=true" >> "$GITHUB_OUTPUT"
           else echo "::notice::No FIREBASE_SERVICE_ACCOUNT_KINDRED_SPIRIT_PIP secret: the live site was not deployed (see web/README.md)."; fi
       - if: steps.secret.outputs.ok == 'true'
-        uses: FirebaseExtended/action-hosting-deploy@500ac625ca2dd40cbd15f7659af953801858032a # v0.11.0
+        uses: FirebaseExtended/action-hosting-deploy@29553fc0f0df023a63adbadd02d89f8e4011932a # v0.12.0
         with:
           firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_KINDRED_SPIRIT_PIP }}
           projectId: ${{ env.FIREBASE_PROJECT }}
