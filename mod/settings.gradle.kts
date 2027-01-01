@@ -10,7 +10,7 @@ pluginManagement {
 plugins {
     // One source tree, one jar per Minecraft version: version-specific lines live in //? comments
     // (https://stonecutter.kikugie.dev, LGPL-3.0, build time only).
-    id("dev.kikugie.stonecutter") version "0.10"
+    id("dev.kikugie.stonecutter") version "0.10.1"
     // Picks Fabric Loom with remapping for the obfuscated versions (1.21.x) and without it for 26.1 and
     // later, from one build script (https://codeberg.org/KikuGie/loom-back-compat, Unlicense, build time only).
     id("dev.kikugie.loom-back-compat") version "0.4.3"
